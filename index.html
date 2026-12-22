@@ -40,6 +40,9 @@
                     var(--bg-1) 42%,
                     var(--bg-0) 100%
                 );
+                /* sem isso o degrade se repete abaixo da 1a tela e cria uma faixa roxa */
+                background-repeat: no-repeat;
+                background-color: var(--bg-0);
                 min-height: 100dvh;
                 display: flex;
                 justify-content: center;
@@ -93,6 +96,81 @@
                 filter: blur(20px);
                 z-index: 0;
                 pointer-events: none;
+            }
+            .snow {
+                position: fixed;
+                inset: 0;
+                overflow: hidden;
+                pointer-events: none;
+                z-index: 0;
+            }
+            .avatar-wrap {
+                position: relative;
+                width: 118px;
+                height: 118px;
+            }
+            .avatar-lights {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                z-index: 2;
+            }
+            .xlight {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 7px;
+                height: 7px;
+                margin: -3.5px;
+                border-radius: 50%;
+                box-shadow: 0 0 6px 1px currentColor;
+                animation: twinkle 1.6s ease-in-out infinite;
+            }
+            @keyframes twinkle {
+                0%,
+                100% {
+                    opacity: 0.25;
+                }
+                50% {
+                    opacity: 1;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .xlight {
+                    animation: none;
+                    opacity: 0.75;
+                }
+            }
+            .flake {
+                position: absolute;
+                top: -10px;
+                color: #fff;
+                user-select: none;
+                text-shadow: 0 0 4px rgba(255, 255, 255, 0.45);
+                animation: fall linear infinite;
+            }
+            @keyframes fall {
+                0% {
+                    transform: translateY(-10px) translateX(0) rotate(0);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 0.9;
+                }
+                90% {
+                    opacity: 0.9;
+                }
+                100% {
+                    transform: translateY(104vh) translateX(var(--drift, 20px))
+                        rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .flake {
+                    animation: none;
+                    display: none;
+                }
             }
             .wrap {
                 position: relative;
@@ -283,6 +361,101 @@
                 transform: translateY(-50%) translateX(3px);
             }
 
+            /* cartao em destaque: Mapa das Dezenas */
+            .card.mapa {
+                padding: 16px 46px;
+                gap: 6px;
+                border-color: rgba(236, 72, 153, 0.45);
+                background:
+                    radial-gradient(
+                        120% 140% at 50% 0%,
+                        rgba(236, 72, 153, 0.16),
+                        transparent 60%
+                    ),
+                    linear-gradient(
+                        145deg,
+                        rgba(124, 58, 237, 0.18),
+                        rgba(255, 255, 255, 0.04)
+                    );
+                box-shadow:
+                    0 0 0 1px rgba(124, 58, 237, 0.25) inset,
+                    0 0 22px rgba(236, 72, 153, 0.18);
+            }
+            .card.mapa:hover {
+                border-color: var(--card-line-hi);
+                box-shadow:
+                    0 0 0 1px rgba(124, 58, 237, 0.3) inset,
+                    0 0 30px rgba(236, 72, 153, 0.3);
+            }
+            .card.mapa .sub {
+                text-align: center;
+                line-height: 1.4;
+            }
+            .mapa-badge {
+                font-size: 10.5px;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                color: var(--gold);
+                background: rgba(236, 72, 153, 0.16);
+                border: 1px solid rgba(236, 72, 153, 0.5);
+                padding: 3px 10px;
+                border-radius: 999px;
+                text-shadow: 0 0 8px rgba(255, 213, 74, 0.35);
+            }
+            .wm.mapa-title {
+                font-weight: 800;
+                font-size: 20px;
+                letter-spacing: 0.4px;
+                background: linear-gradient(180deg, #ffe9a8, #f5a623);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.35));
+            }
+            .mapa-icon {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                width: 24px;
+                height: 24px;
+                transform: translateY(-50%);
+                color: #ec4899;
+                filter: drop-shadow(0 0 4px rgba(236, 72, 153, 0.6));
+            }
+            @media (max-width: 360px) {
+                .card.mapa {
+                    padding: 14px 34px;
+                }
+                .wm.mapa-title {
+                    font-size: 17px;
+                }
+                .mapa-icon {
+                    display: none;
+                }
+            }
+
+            /* icone ao lado do titulo do cartao (ex.: WhatsApp no GRUPO VIP) */
+            .title-row {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+            .card-icon {
+                display: inline-grid;
+                place-items: center;
+                flex: 0 0 auto;
+            }
+            .card-icon svg {
+                width: 22px;
+                height: 22px;
+                display: block;
+            }
+            .icon-whatsapp {
+                color: #25d366;
+                filter: drop-shadow(0 0 6px rgba(37, 211, 102, 0.35));
+            }
+
             /* wordmarks de reserva (sem logo enviada) */
             .wm {
                 font-family: "Sora", sans-serif;
@@ -310,6 +483,159 @@
             }
             .wm.gold .l2 {
                 color: #c9a24a;
+            }
+
+            /* botao de destaque: app Loterias Roberto (Google Play) */
+            .app-cta {
+                width: 100%;
+                flex-shrink: 0;
+                margin-top: 24px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 16px 18px;
+                border-radius: 18px;
+                text-decoration: none;
+                color: var(--ink);
+                border: 1.5px solid transparent;
+                background:
+                    linear-gradient(135deg, #2d1b5e, #1a0f3d) padding-box,
+                    linear-gradient(
+                            120deg,
+                            var(--gold),
+                            #ec4899,
+                            #7c3aed,
+                            #32bcad
+                        )
+                        border-box;
+                box-shadow:
+                    0 0 0 4px rgba(255, 213, 74, 0.08),
+                    0 12px 30px rgba(0, 0, 0, 0.35),
+                    0 0 24px rgba(255, 213, 74, 0.18);
+                position: relative;
+                overflow: hidden;
+                transition:
+                    transform 0.18s ease,
+                    box-shadow 0.18s ease;
+                animation: appPulse 2.8s ease-in-out infinite;
+            }
+            .app-cta::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    110deg,
+                    transparent 30%,
+                    rgba(255, 213, 74, 0.18) 50%,
+                    transparent 70%
+                );
+                transform: translateX(-120%);
+                transition: transform 0.6s ease;
+                pointer-events: none;
+            }
+            .app-cta:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 0 0 4px rgba(255, 213, 74, 0.14),
+                    0 16px 34px rgba(0, 0, 0, 0.4),
+                    0 0 32px rgba(255, 213, 74, 0.3);
+            }
+            .app-cta:hover::after {
+                transform: translateX(120%);
+            }
+            .app-cta:focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 3px;
+            }
+            @keyframes appPulse {
+                0%,
+                100% {
+                    box-shadow:
+                        0 0 0 4px rgba(255, 213, 74, 0.08),
+                        0 12px 30px rgba(0, 0, 0, 0.35),
+                        0 0 18px rgba(255, 213, 74, 0.12);
+                }
+                50% {
+                    box-shadow:
+                        0 0 0 4px rgba(255, 213, 74, 0.14),
+                        0 12px 30px rgba(0, 0, 0, 0.35),
+                        0 0 30px rgba(255, 213, 74, 0.3);
+                }
+            }
+            .app-icon {
+                flex: 0 0 auto;
+                width: 50px;
+                height: 50px;
+                border-radius: 14px;
+                display: grid;
+                place-items: center;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid var(--card-line);
+            }
+            .app-icon svg {
+                width: 28px;
+                height: 28px;
+                display: block;
+            }
+            .app-text {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                min-width: 0;
+                text-align: left;
+            }
+            .app-title {
+                font-family: "Sora", sans-serif;
+                font-weight: 800;
+                font-size: 15px;
+                line-height: 1.2;
+                letter-spacing: 0.2px;
+                background: linear-gradient(180deg, #ffe9a8, #f5a623);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .app-sub {
+                color: var(--muted);
+                font-size: 12.5px;
+                line-height: 1.4;
+            }
+            .app-sub b {
+                color: var(--gold);
+                font-weight: 600;
+            }
+            .app-store {
+                font-size: 10.5px;
+                font-weight: 600;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: #32bcad;
+            }
+            @media (max-width: 360px) {
+                .app-cta {
+                    padding: 14px;
+                    gap: 11px;
+                }
+                .app-icon {
+                    width: 42px;
+                    height: 42px;
+                }
+                .app-icon svg {
+                    width: 24px;
+                    height: 24px;
+                }
+                .app-title {
+                    font-size: 13.5px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .app-cta {
+                    animation: none;
+                    transition: none;
+                }
+                .app-cta::after {
+                    transition: none;
+                }
             }
 
             .foot {
@@ -342,13 +668,42 @@
     <body>
         <div class="glow"></div>
         <div class="sky" id="sky" aria-hidden="true"></div>
+        <div class="snow" id="snow" aria-hidden="true"></div>
         <main class="wrap">
-            <div class="avatar-ring" id="avatar"></div>
+            <div class="avatar-wrap">
+                <div class="avatar-ring" id="avatar"></div>
+                <div
+                    class="avatar-lights"
+                    id="avatarLights"
+                    aria-hidden="true"
+                ></div>
+            </div>
             <h1 class="name" id="name"></h1>
             <div class="handle" id="handle"></div>
             <p class="bio" id="bio"></p>
             <div class="tag" id="tag"></div>
             <nav class="social" id="social" aria-label="Redes sociais"></nav>
+            <a
+                class="app-cta"
+                href="https://play.google.com/store/apps/details?id=com.robertocavalcanti.resultadosloterias"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Baixe o app Loterias Roberto na Google Play"
+            >
+                <span class="app-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="#32bcad" d="M4.2 2.4 13.6 12l-9.4 9.6c-.4-.2-.7-.7-.7-1.3V3.7c0-.6.3-1.1.7-1.3z"/>
+                        <path fill="#ffd54a" d="m16.8 8.8 3.4 1.9c1 .6 1 2 0 2.6l-3.4 1.9-3.2-3.2z"/>
+                        <path fill="#ec4899" d="M13.6 12 16.8 15.2 6 21.4c-.6.3-1.2.4-1.8.2z"/>
+                        <path fill="#7c3aed" d="M4.2 2.4c.6-.2 1.2-.1 1.8.2l10.8 6.2-3.2 3.2z"/>
+                    </svg>
+                </span>
+                <span class="app-text">
+                    <span class="app-title">&#128242; BAIXE O APP LOTERIAS ROBERTO</span>
+                    <span class="app-sub">Resultados, estatísticas e ferramentas de análise de loterias. <b>100% GRÁTIS!</b></span>
+                    <span class="app-store">Disponível no Google Play</span>
+                </span>
+            </a>
             <nav
                 class="links"
                 id="links"
@@ -365,8 +720,10 @@
                 handle: "@robertoloteria",
                 bio: "As melhores bancas e grupos de loteria do Brasil \u{1F3AF}",
                 tag: "Escolha por onde quer jogar \u{1F447}",
-                photo: "https://i.postimg.cc/05t45DN8/transferir-(1).png", // cole a URL da sua foto (vazio = monograma "RL")
+                photo: "https://i.postimg.cc/grFQkHFm/Retrato-promocional-da-Lotofacil-com-trevo-verde.png", // cole a URL da sua foto (vazio = monograma "RL")
                 monogram: "RL",
+                natal: false, // neve caindo na pagina
+                luzesFoto: false, // luzes de Natal ao redor da foto (true = liga)
                 socials: {
                     instagram: "https://instagram.com/roberto.loteria",
                     whatsapp: "https://wa.me/5521981092008",
@@ -396,13 +753,17 @@
                     },
                     {
                         type: "text",
-                        html: '<span class="wm gold"><span class="l1">ROBERTO</span><span class="l2">LOTERIAS</span></span>',
-                        sub: "Analises e dicas de loterias",
-                        url: "https://robertoloterias.com.br",
+                        cls: "mapa",
+                        html: '<svg class="mapa-icon" viewBox="0 0 26 26" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="2.2"/><circle cx="8" cy="3" r="2.2" opacity=".35"/><circle cx="13" cy="3" r="2.2"/><circle cx="18" cy="3" r="2.2" opacity=".35"/><circle cx="23" cy="3" r="2.2"/><circle cx="3" cy="8" r="2.2" opacity=".35"/><circle cx="8" cy="8" r="2.2"/><circle cx="13" cy="8" r="2.2" opacity=".35"/><circle cx="18" cy="8" r="2.2"/><circle cx="23" cy="8" r="2.2" opacity=".35"/><circle cx="3" cy="13" r="2.2"/><circle cx="8" cy="13" r="2.2"/><circle cx="13" cy="13" r="2.2" opacity=".35"/><circle cx="18" cy="13" r="2.2"/><circle cx="23" cy="13" r="2.2"/><circle cx="3" cy="18" r="2.2" opacity=".35"/><circle cx="8" cy="18" r="2.2"/><circle cx="13" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2" opacity=".35"/><circle cx="23" cy="18" r="2.2"/><circle cx="3" cy="23" r="2.2"/><circle cx="8" cy="23" r="2.2" opacity=".35"/><circle cx="13" cy="23" r="2.2"/><circle cx="18" cy="23" r="2.2"/><circle cx="23" cy="23" r="2.2" opacity=".35"/></g></svg>' +
+                            '<span class="mapa-badge">&#128202; FERRAMENTA GRATUITA</span>' +
+                            '<span class="wm mapa-title">&#127808; MAPA DAS DEZENAS</span>',
+                        sub: "Explore as dezenas, frequências e padrões da Lotofácil.",
+                        url: "https://www.robertoloterias.com.br/loterias/lotofacil",
                     },
                     {
                         type: "text",
-                        html: '<span class="wm gold"><span class="l1">GRUPO VIP</span><span class="l2">EXCLUSIVO &#9819;</span></span>',
+                        icon: "whatsapp", // entra no lugar de {icon}, usando SOCIAL_ICONS
+                        html: '<span class="wm gold"><span class="title-row">{icon}<span class="l1">GRUPO VIP</span></span><span class="l2">EXCLUSIVO &#9819;</span></span>',
                         sub: "Dicas exclusivas pra membros",
                         url: "https://chat.whatsapp.com/JTxlKBxHqUcBSPModIijGV",
                     },
@@ -444,14 +805,19 @@
                 const box = document.getElementById("links");
                 CONFIG.links.forEach((l) => {
                     const a = document.createElement("a");
-                    a.className = "card";
+                    a.className = l.cls ? `card ${l.cls}` : "card";
                     a.href = l.url;
                     a.target = "_blank";
                     a.rel = "noopener";
                     const inner =
                         l.type === "img"
                             ? `<img class="logo" src="${l.src}" alt="${l.alt}">`
-                            : l.html;
+                            : l.icon
+                              ? l.html.replace(
+                                    "{icon}",
+                                    `<span class="card-icon icon-${l.icon}" aria-hidden="true">${SOCIAL_ICONS[l.icon] || ""}</span>`,
+                                )
+                              : l.html;
                     a.innerHTML = `${inner}${l.sub ? `<span class="sub">${l.sub}</span>` : ""}${CHEV}`;
                     box.appendChild(a);
                 });
@@ -474,6 +840,51 @@
                     b.style.animationDuration = 9 + Math.random() * 9 + "s";
                     b.style.animationDelay = -Math.random() * 8 + "s";
                     sky.appendChild(b);
+                }
+                if (CONFIG.natal) {
+                    const snow = document.getElementById("snow");
+                    const flakes = ["❄", "❅", "❆", "•"];
+                    for (let i = 0; i < 28; i++) {
+                        const f = document.createElement("div");
+                        f.className = "flake";
+                        f.textContent =
+                            flakes[Math.floor(Math.random() * flakes.length)];
+                        f.style.left = Math.random() * 100 + "%";
+                        f.style.fontSize = 8 + Math.random() * 14 + "px";
+                        f.style.setProperty(
+                            "--drift",
+                            Math.random() * 40 - 20 + "px",
+                        );
+                        f.style.animationDuration = 6 + Math.random() * 8 + "s";
+                        f.style.animationDelay = -Math.random() * 10 + "s";
+                        f.style.opacity = (0.4 + Math.random() * 0.5).toFixed(
+                            2,
+                        );
+                        snow.appendChild(f);
+                    }
+                }
+                if (CONFIG.natal && CONFIG.luzesFoto) {
+                    const lights = document.getElementById("avatarLights");
+                    const colors = [
+                        "#FF4D4D",
+                        "#FFD54A",
+                        "#32BCAD",
+                        "#FF4D4D",
+                        "#7C3AED",
+                        "#FFD54A",
+                    ];
+                    const N = 10,
+                        R = 60;
+                    for (let i = 0; i < N; i++) {
+                        const ang = (i / N) * Math.PI * 2;
+                        const d = document.createElement("div");
+                        d.className = "xlight";
+                        d.style.color = colors[i % colors.length];
+                        d.style.background = "currentColor";
+                        d.style.transform = `translate(${(Math.cos(ang) * R).toFixed(1)}px, ${(Math.sin(ang) * R).toFixed(1)}px)`;
+                        d.style.animationDelay = (i * 0.18).toFixed(2) + "s";
+                        lights.appendChild(d);
+                    }
                 }
             })();
         </script>
