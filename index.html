@@ -663,6 +663,192 @@
                     transition: none;
                 }
             }
+
+            /* === FAQ === */
+            .faq-fab {
+                position: fixed;
+                right: 16px;
+                bottom: 16px;
+                z-index: 1000;
+                width: 56px;
+                height: 56px;
+                border: 0;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                cursor: pointer;
+                color: var(--bg-0);
+                background: var(--gold);
+                box-shadow:
+                    0 10px 26px rgba(0, 0, 0, 0.45),
+                    0 0 20px rgba(255, 213, 74, 0.25);
+                transition: transform 0.18s ease;
+            }
+            .faq-fab:hover {
+                transform: translateY(-2px);
+            }
+            .faq-fab svg {
+                width: 27px;
+                height: 27px;
+                display: block;
+            }
+            .faq-panel {
+                position: fixed;
+                right: 16px;
+                bottom: 84px;
+                z-index: 1000;
+                width: min(340px, calc(100vw - 32px));
+                /* 84px embaixo (botao) + 16px de folga em cima */
+                max-height: calc(100vh - 100px);
+                max-height: calc(100dvh - 100px);
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                border-radius: 18px;
+                border: 1px solid var(--card-line);
+                /* mais opaco que --card pra ler bem por cima dos botoes */
+                background: rgba(26, 15, 61, 0.92);
+                -webkit-backdrop-filter: blur(14px);
+                backdrop-filter: blur(14px);
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+                animation: faqIn 0.2s ease;
+            }
+            .faq-panel[hidden] {
+                display: none;
+            }
+            @keyframes faqIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+            }
+            .faq-head {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 10px 10px 10px 16px;
+                border-bottom: 1px solid var(--card-line);
+            }
+            .faq-title {
+                font-family: "Sora", sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+            }
+            .faq-close {
+                flex: 0 0 auto;
+                width: 40px;
+                height: 40px;
+                border: 0;
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                cursor: pointer;
+                color: var(--muted);
+                background: transparent;
+            }
+            .faq-close:hover {
+                color: var(--ink);
+                background: var(--card);
+            }
+            .faq-body {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .faq-body > * {
+                flex-shrink: 0;
+            }
+            .faq-bubble {
+                max-width: 100%;
+                padding: 11px 14px;
+                border-radius: 4px 18px 18px 18px;
+                border: 1px solid var(--card-line);
+                background: var(--card);
+                font-size: 14px;
+                line-height: 1.55;
+                overflow-wrap: anywhere;
+            }
+            .faq-question {
+                font-family: "Sora", sans-serif;
+                font-weight: 600;
+                font-size: 14px;
+                line-height: 1.4;
+                color: var(--gold);
+            }
+            .faq-item,
+            .faq-back {
+                min-height: 44px;
+                padding: 10px 14px;
+                border-radius: 14px;
+                border: 1px solid var(--card-line);
+                background: var(--card);
+                color: var(--ink);
+                font: 500 14px/1.35 "Inter", system-ui, sans-serif;
+                text-align: left;
+                cursor: pointer;
+                transition:
+                    border-color 0.18s ease,
+                    background 0.18s ease;
+            }
+            .faq-item {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+            }
+            .faq-item:hover,
+            .faq-back:hover {
+                border-color: var(--card-line-hi);
+                background: rgba(255, 213, 74, 0.08);
+            }
+            .faq-num {
+                flex: 0 0 auto;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--bg-0);
+                background: var(--gold);
+            }
+            .faq-back {
+                color: var(--gold);
+            }
+            .faq-fab:focus-visible {
+                outline: 3px solid var(--ink);
+                outline-offset: 3px;
+            }
+            .faq-close:focus-visible,
+            .faq-item:focus-visible,
+            .faq-back:focus-visible,
+            .faq-bubble:focus-visible {
+                outline: 2px solid var(--gold);
+                outline-offset: 2px;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .faq-panel {
+                    animation: none;
+                }
+                .faq-fab,
+                .faq-item,
+                .faq-back {
+                    transition: none;
+                }
+                .faq-fab:hover {
+                    transform: none;
+                }
+            }
+            /* === /FAQ === */
         </style>
     </head>
     <body>
@@ -711,6 +897,38 @@
             ></nav>
             <p class="foot">Feito por <b>Roberto Loteria</b> &#127808;</p>
         </main>
+        <!-- === FAQ === -->
+        <button
+            type="button"
+            class="faq-fab"
+            id="faqFab"
+            aria-label="Abrir ou fechar perguntas frequentes"
+            aria-expanded="false"
+            aria-controls="faqPanel"
+        >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>
+        </button>
+        <section
+            class="faq-panel"
+            id="faqPanel"
+            role="dialog"
+            aria-labelledby="faqTitle"
+            hidden
+        >
+            <div class="faq-head">
+                <h2 class="faq-title" id="faqTitle"></h2>
+                <button
+                    type="button"
+                    class="faq-close"
+                    id="faqClose"
+                    aria-label="Fechar perguntas frequentes"
+                >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <div class="faq-body" id="faqBody"></div>
+        </section>
+        <!-- === /FAQ === -->
         <script>
             /* ============================================================
    EDITE AQUI - unico lugar pra mexer (URLs, foto, @)
@@ -768,6 +986,24 @@
                         url: "https://chat.whatsapp.com/CN8fnqLLuXbEADE5t8v8jc",
                     },
                 ],
+                /* === FAQ === (q = pergunta, a = resposta; lista vazia esconde o botao) */
+                faqTitulo: "Posso te ajudar?",
+                faqSaudacao: "Oi! \u{1F44B} Escolha uma opção:",
+                faq: [
+                    {
+                        q: "Como baixar o aplicativo",
+                        a: "É só tocar no botão 'Baixe o App Loterias Roberto' aqui no topo 👆 — ele te leva direto pro Google Play. O app é 100% grátis, com resultados, estatísticas e ferramentas de análise. (Por enquanto só pra Android.)",
+                    },
+                    {
+                        q: "Como acessar o Mapa das Dezenas",
+                        a: "O Mapa das Dezenas é uma ferramenta gratuita de análise. Toque no botão 'Mapa das Dezenas' aqui na página 👆 que abre na hora.",
+                    },
+                    {
+                        q: "O que é a Loteria Alternativa",
+                        a: "São bancas e plataformas independentes (como Super Lotogiro, Lotopix e Banca Forte) que fazem sorteios baseados nos resultados das loterias oficiais, com prêmios próprios.",
+                    },
+                ],
+                /* === /FAQ === */
             };
             /* ============================================================ */
 
@@ -887,6 +1123,86 @@
                     }
                 }
             })();
+
+            /* === FAQ === */
+            (function () {
+                const fab = document.getElementById("faqFab");
+                const panel = document.getElementById("faqPanel");
+                const body = document.getElementById("faqBody");
+                const items = CONFIG.faq || [];
+                if (!items.length) {
+                    fab.style.display = "none";
+                    return;
+                }
+                document.getElementById("faqTitle").textContent =
+                    CONFIG.faqTitulo;
+
+                const el = (tag, cls, text) => {
+                    const e = document.createElement(tag);
+                    e.className = cls;
+                    if (text) e.textContent = text;
+                    if (tag === "button") e.type = "button";
+                    return e;
+                };
+
+                // focusIdx: item que recebe o foco (o ultimo aberto, ao voltar)
+                function showMenu(focusIdx) {
+                    const buttons = items.map((item, i) => {
+                        const b = el("button", "faq-item");
+                        b.setAttribute("aria-label", `${i + 1} ${item.q}`);
+                        b.append(
+                            el("span", "faq-num", String(i + 1)),
+                            el("span", "", item.q),
+                        );
+                        b.addEventListener("click", () => showAnswer(i));
+                        return b;
+                    });
+                    body.replaceChildren(
+                        el("p", "faq-bubble", CONFIG.faqSaudacao),
+                        ...buttons,
+                    );
+                    body.scrollTop = 0;
+                    buttons[focusIdx].focus();
+                }
+
+                function showAnswer(i) {
+                    const answer = el("p", "faq-bubble", items[i].a);
+                    answer.tabIndex = -1; // foco aqui faz o leitor de tela ler a resposta
+                    const back = el("button", "faq-back", "‹ Voltar ao menu");
+                    back.setAttribute("aria-label", "Voltar ao menu");
+                    back.addEventListener("click", () => showMenu(i));
+                    body.replaceChildren(
+                        el("p", "faq-question", items[i].q),
+                        answer,
+                        back,
+                    );
+                    answer.focus({ preventScroll: true });
+                    body.scrollTop = 0;
+                }
+
+                function openPanel() {
+                    panel.hidden = false;
+                    fab.setAttribute("aria-expanded", "true");
+                    showMenu(0);
+                }
+
+                function closePanel() {
+                    panel.hidden = true;
+                    fab.setAttribute("aria-expanded", "false");
+                    fab.focus();
+                }
+
+                fab.addEventListener("click", () =>
+                    panel.hidden ? openPanel() : closePanel(),
+                );
+                document
+                    .getElementById("faqClose")
+                    .addEventListener("click", closePanel);
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape" && !panel.hidden) closePanel();
+                });
+            })();
+            /* === /FAQ === */
         </script>
     </body>
 </html>
